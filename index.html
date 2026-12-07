@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Communication</title>
+<style>
+  :root {
+    --green: #1f4d3c;
+    --green-soft: #e4ece7;
+    --ink: #17241f;
+    --muted: #5d6b65;
+    --cream: #faf8f3;
+    --card: #f1f5f2;
+    --line: #dfe6e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+nav {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 10; width: min(1100px, 92vw);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 8px 8px 26px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(20, 32, 27, .35);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.logo {
+  font-weight: 600; color: #fff; letter-spacing: .02em;
+  padding-right: 24px; border-right: 1px solid rgba(255,255,255,.3);
+  transition: color .3s, border-color .3s;
+}
+.pill {
+  display: flex; gap: 28px; margin: 0 auto 0 24px;
+  font-size: 14px; color: rgba(255,255,255,.9);
+}
+.pill a { transition: opacity .2s, color .2s; }
+.pill a:hover { opacity: .7; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  background: var(--green); color: #fff; font-size: 14px;
+  transition: opacity .2s;
+}
+.btn:hover { opacity: .88; }
+.btn-ghost { background: #fff; color: var(--green); border: 1px solid var(--line); }
+nav .btn { background: #fff; color: var(--green); font-weight: 600; }
+
+/* After scrolling past the hero: light glass with dark text */
+nav.scrolled {
+  background: rgba(255,255,255,.65);
+  border-color: rgba(31,77,60,.12);
+  color: var(--ink);
+}
+nav.scrolled .logo { color: var(--green); border-color: var(--line); }
+nav.scrolled .pill { color: var(--muted); }
+nav.scrolled .pill a:hover { color: var(--green); opacity: 1; }
+nav.scrolled .btn { background: var(--green); color: #fff; }
+
+  /* HERO */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 88vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 60px 6vw;
+}
+.hero-photo {
+  position: absolute; inset: 0; z-index: -2;
+  background:
+    url("assets/hero.jpg") center / cover no-repeat,
+    radial-gradient(ellipse at 20% 80%, #ffffff 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, #ffffff 0%, transparent 40%),
+    linear-gradient(180deg, #cfe0ea 0%, #e9eff0 55%, #f6f3ec 100%);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(250,248,243,.55) 0%, rgba(250,248,243,.25) 50%, rgba(250,248,243,.85) 100%);
+}
+  /* SECTIONS */
+  section { padding: 110px 6vw; }
+  .tag {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: var(--green-soft); color: var(--green);
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .head { text-align: center; margin-bottom: 64px; }
+  .head h2 {
+    font-size: clamp(30px, 4vw, 44px); font-weight: 500;
+    letter-spacing: -.01em; margin: 18px 0 14px;
+  }
+  .head p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+  .grid {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 1100px; margin: 0 auto;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 32px 28px;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(31,77,60,.08); }
+  .icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--green); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; margin-bottom: 22px;
+  }
+  .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* Feature split block, like the reference's Process panel */
+  .split {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; gap: 20px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 22px; padding: 40px;
+  }
+  .panel h3 { font-size: 22px; font-weight: 500; margin-bottom: 12px; }
+  .panel p { color: var(--muted); }
+  .panel.dark { background: var(--green); color: #fff; border: none; }
+  .panel.dark p { color: #cfe3d9; }
+  .stat { font-size: 56px; font-weight: 500; color: var(--green); margin-top: 18px; }
+  .panel.dark .stat { color: #fff; }
+
+  /* Lists */
+  .list { list-style: none; margin-top: 14px; }
+  .list li {
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 15px;
+  }
+  .list li:last-child { border-bottom: none; }
+  .list strong { color: var(--ink); font-weight: 600; }
+
+  /* Cloud band, separates sections visually */
+  .band {
+    background: linear-gradient(180deg, #e9eff0 0%, #dde9ef 100%);
+    text-align: center;
+  }
+  .band blockquote {
+    font-family: Georgia, serif; font-style: italic;
+    font-size: clamp(22px, 3vw, 32px); max-width: 780px; margin: 0 auto;
+    color: var(--green); line-height: 1.4;
+  }
+
+  footer {
+    padding: 40px 6vw; text-align: center;
+    color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 760px) {
+    .pill { display: none; }
+    .split { grid-template-columns: 1fr; }
+    section { padding: 80px 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Communication</div>
+  <div class="pill">
+    <a href="#verbal">Verbal</a>
+    <a href="#nonverbal">Nonverbal</a>
+    <a href="#global">Global</a>
+    <a href="#culture">Culture</a>
+    <a href="#materials">Materials</a>
+  </div>
+  <a class="btn" href="#materials">Get Started</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-photo"></div>
+  <h1>Bridging minds, <em>one message</em> at a time.</h1>
+  <p>Communication turns unspoken thoughts into shared understanding and genuine human connection.</p>
+  <div class="actions">
+    <a class="btn" href="#verbal">Explore Topics</a>
+    <a class="btn btn-ghost" href="#materials">Creating Materials</a>
+  </div>
+</header>
+
+<section id="verbal">
+  <div class="head">
+    <span class="tag">Verbal</span>
+    <h2>The structured exchange of words</h2>
+    <p>Spoken or written language used to reach clear, mutual understanding.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="icon">1</div><h3>Clarity</h3><p>Choose exact, straightforward words so the message is understood without confusion.</p></div>
+    <div class="card"><div class="icon">2</div><h3>Tone</h3><p>Use pitch, pace, and volume to convey the emotion and attitude behind your words.</p></div>
+    <div class="card"><div class="icon">3</div><h3>Listening</h3><p>Give full attention to process information and confirm mutual understanding.</p></div>
+    <div class="card"><div class="icon">4</div><h3>Adaptation</h3><p>Adjust vocabulary and formality to fit your audience's background and expectations.</p></div>
+    <div class="card"><div class="icon">5</div><h3>Conciseness</h3><p>Express ideas directly, without extra words, so the message stays focused and impactful.</p></div>
+  </div>
+</section>
+
+<section id="nonverbal" style="background:#fff;">
+  <div class="head">
+    <span class="tag">Nonverbal</span>
+    <h2>What the body says</h2>
+    <p>Messages, emotions, and intentions carried through physical cues and vocal qualities.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="icon">&#9675;</div><h3>Facial Expressions</h3><p>Eyes, eyebrows, and mouth reveal emotional states. Read them within the wider context of the conversation.</p></div>
+    <div class="card"><div class="icon">&#9650;</div><h3>Posture</h3><p>Upright posture often signals confidence and engagement. Consider the setting before reading meaning into it.</p></div>
+    <div class="card"><div class="icon">&#9673;</div><h3>Eye Contact</h3><p>Steady gaze signals attentiveness and honesty. Norms differ widely across cultures.</p></div>
+    <div class="card"><div class="icon">&#10038;</div><h3>Gestures</h3><p>Nods show agreement and open palms suggest sincerity. Keep gestures aligned with your words.</p></div>
+    <div class="card"><div class="icon">&#9711;</div><h3>Proxemics</h3><p>Distance signals comfort and boundaries. Closer suggests trust, wider suggests formality.</p></div>
+    <div class="card"><div class="icon">&#9834;</div><h3>Paralanguage</h3><p>A calm, steady voice reassures. Vocal tone often carries more meaning than the words.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <blockquote>"Vocal tone often carries more meaning than the words themselves."</blockquote>
+</section>
+
+<section id="global">
+  <div class="head">
+    <span class="tag">Globalization</span>
+    <h2>Communication across borders</h2>
+    <p>The interconnected exchange of information, ideas, and culture, driven by technology and global interdependence.</p>
+  </div>
+  <div class="split">
+    <div class="panel">
+      <h3>How globalization shapes communication</h3>
+      <ul class="list">
+        <li><strong>Language dynamics.</strong> Shared languages like English spread while multilingualism and cross-linguistic adaptation grow.</li>
+        <li><strong>Technology.</strong> Digital platforms and high-speed internet enable real-time exchange across distances.</li>
+        <li><strong>Cultural interaction.</strong> Connectivity exposes people to diverse traditions and perspectives.</li>
+        <li><strong>Collaboration.</strong> International teams rely on inclusive strategies to solve problems together.</li>
+      </ul>
+    </div>
+    <div class="panel dark">
+      <h3>Global reach, local care</h3>
+      <p>Effective global communication blends traditional etiquette with modern digital practice. Adapt your style to each audience, not just your language.</p>
+      <div class="stat">Many</div>
+      <p>Languages and norms, one shared goal: being understood.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" style="background:#fff;">
+  <div class="head">
+    <span class="tag">Cultural Dimensions</span>
+    <h2>Four lenses on how people communicate</h2>
+    <p>Cultures differ in how much meaning they place in context, in relationships, in hierarchy, and in time.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>High vs. Low Context</h3><p>High-context cultures rely on implicit cues and shared history. Low-context cultures favor explicit, direct messages.</p></div>
+    <div class="card"><h3>Individualism vs. Collectivism</h3><p>Individualist cultures prize direct self-expression. Collectivist cultures emphasize group harmony and indirect communication.</p></div>
+    <div class="card"><h3>Power Distance</h3><p>Hierarchy shapes whether leader-to-subordinate communication is formal and top-down, or open and egalitarian.</p></div>
+    <div class="card"><h3>Time Orientation</h3><p>Monochronic cultures value schedules and punctuality. Polychronic cultures value relationships over rigid deadlines.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <span class="tag">Sociocultural Awareness</span>
+    <h2>Language varieties and identity</h2>
+    <p>Recognizing how social norms and lived experience shape the way people speak, write, and interpret.</p>
+  </div>
+  <div class="split">
+    <div class="panel">
+      <h3>Language varieties</h3>
+      <p>Dialects, accents, and registers develop across regions, social groups, and contexts. Each is a legitimate form of expression.</p>
+    </div>
+    <div class="panel">
+      <h3>World Englishes</h3>
+      <p>Localized forms of English are valid expressions of cultural identity, not errors to correct.</p>
+    </div>
+    <div class="panel" style="grid-column: 1 / -1;">
+      <h3>Standard vs. non-standard forms</h3>
+      <p>Standard forms follow the grammar and vocabulary taught in formal education and media. Non-standard forms carry everyday regional and social identity. Knowing when to use each is a communication skill.</p>
+    </div>
+  </div>
+</section>
+
+<section id="materials" style="background:#fff;">
+  <div class="head">
+    <span class="tag">Materials</span>
+    <h2>Creating effective communication materials</h2>
+    <p>Design and refine content so it is clear, credible, and engaging for its audience.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="icon">A</div><h3>APA 7th Citation</h3><p>Credit sources consistently with in-text citations and a reference list. This prevents plagiarism and builds credibility.</p></div>
+    <div class="card"><div class="icon">F</div><h3>Formatting and Layout</h3><p>Arrange headings, margins, spacing, and type so the document is easy to scan.</p></div>
+    <div class="card"><div class="icon">A</div><h3>Audience Analysis</h3><p>Tailor tone, vocabulary, and complexity to the reader's knowledge and needs.</p></div>
+    <div class="card"><div class="icon">C</div><h3>Clarity and Conciseness</h3><p>Use direct language and cut jargon so the core message lands immediately.</p></div>
+    <div class="card"><div class="icon">V</div><h3>Visual Integration</h3><p>Use charts, icons, and images to reinforce points and simplify complex data.</p></div>
+    <div class="card"><div class="icon">G</div><h3>Grammar and Mechanics</h3><p>Accurate spelling, punctuation, and structure signal professionalism and prevent misreading.</p></div>
+    <div class="card"><div class="icon">I</div><h3>Inclusive Language</h3><p>Choose respectful, bias-free words and verified information that honor diverse perspectives.</p></div>
+  </div>
+</section>
+
+<footer>
+  Submitted by Jairome Raphael U. Aragon, 2026. All rights reserved.
+</footer>
+
+</body>
+</html>
